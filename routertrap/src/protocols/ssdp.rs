@@ -1,3 +1,7 @@
+// Copyright (c) 2025 Internet Mastering & Company, Inc.
+// Copyright (c) 2025 Sina Rabbani <sina@redteam.net>
+// Licensed under MIT OR Apache-2.0
+
 use anyhow::Result;
 use log::{info, warn, debug};
 use std::net::SocketAddr;
@@ -53,49 +57,81 @@ impl SsdpService {
 
         // Root device
         responses.push(format!(
-            "HTTP/1.1 200 OK\r\n\
-             CACHE-CONTROL: max-age=1800\r\n\
-             EXT:\r\n\
-             LOCATION: http://192.168.1.1:49152/description.xml\r\n\
-             SERVER: Linux/3.14 UPnP/1.0 IpBridge/1.26.0\r\n\
-             ST: upnp:rootdevice\r\n\
-             USN: uuid:12345678-1234-1234-1234-123456789abc::upnp:rootdevice\r\n\r\n"
+            "HTTP/1.1 200 OK
+\
+             CACHE-CONTROL: max-age=1800
+\
+             EXT:
+\
+             LOCATION: http://192.168.1.1:49152/description.xml
+\
+             SERVER: Linux/3.14 UPnP/1.0 IpBridge/1.26.0
+\
+             ST: upnp:rootdevice
+\
+             USN: uuid:12345678-1234-1234-1234-123456789abc::upnp:rootdevice
+
+"
         ));
 
         // InternetGatewayDevice
         responses.push(format!(
-            "HTTP/1.1 200 OK\r\n\
-             CACHE-CONTROL: max-age=1800\r\n\
-             EXT:\r\n\
-             LOCATION: http://192.168.1.1:49152/description.xml\r\n\
-             SERVER: Linux/3.14 UPnP/1.0 IpBridge/1.26.0\r\n\
-             ST: {}\r\n\
-             USN: uuid:12345678-1234-1234-1234-123456789abc::{}\r\n\r\n",
+            "HTTP/1.1 200 OK
+\
+             CACHE-CONTROL: max-age=1800
+\
+             EXT:
+\
+             LOCATION: http://192.168.1.1:49152/description.xml
+\
+             SERVER: Linux/3.14 UPnP/1.0 IpBridge/1.26.0
+\
+             ST: {}
+\
+             USN: uuid:12345678-1234-1234-1234-123456789abc::{}
+
+",
             config.protocols.ssdp.device_type,
             config.protocols.ssdp.device_type
         ));
 
         // WANDevice
         responses.push(
-            "HTTP/1.1 200 OK\r\n\
-             CACHE-CONTROL: max-age=1800\r\n\
-             EXT:\r\n\
-             LOCATION: http://192.168.1.1:49152/description.xml\r\n\
-             SERVER: Linux/3.14 UPnP/1.0 IpBridge/1.26.0\r\n\
-             ST: urn:schemas-upnp-org:device:WANDevice:1\r\n\
-             USN: uuid:12345678-1234-1234-1234-123456789abc::urn:schemas-upnp-org:device:WANDevice:1\r\n\r\n"
+            "HTTP/1.1 200 OK
+\
+             CACHE-CONTROL: max-age=1800
+\
+             EXT:
+\
+             LOCATION: http://192.168.1.1:49152/description.xml
+\
+             SERVER: Linux/3.14 UPnP/1.0 IpBridge/1.26.0
+\
+             ST: urn:schemas-upnp-org:device:WANDevice:1
+\
+             USN: uuid:12345678-1234-1234-1234-123456789abc::urn:schemas-upnp-org:device:WANDevice:1
+
+"
                 .to_string(),
         );
 
         // WANConnectionDevice
         responses.push(
-            "HTTP/1.1 200 OK\r\n\
-             CACHE-CONTROL: max-age=1800\r\n\
-             EXT:\r\n\
-             LOCATION: http://192.168.1.1:49152/description.xml\r\n\
-             SERVER: Linux/3.14 UPnP/1.0 IpBridge/1.26.0\r\n\
-             ST: urn:schemas-upnp-org:device:WANConnectionDevice:1\r\n\
-             USN: uuid:12345678-1234-1234-1234-123456789abc::urn:schemas-upnp-org:device:WANConnectionDevice:1\r\n\r\n"
+            "HTTP/1.1 200 OK
+\
+             CACHE-CONTROL: max-age=1800
+\
+             EXT:
+\
+             LOCATION: http://192.168.1.1:49152/description.xml
+\
+             SERVER: Linux/3.14 UPnP/1.0 IpBridge/1.26.0
+\
+             ST: urn:schemas-upnp-org:device:WANConnectionDevice:1
+\
+             USN: uuid:12345678-1234-1234-1234-123456789abc::urn:schemas-upnp-org:device:WANConnectionDevice:1
+
+"
                 .to_string(),
         );
 
@@ -108,13 +144,21 @@ impl SsdpService {
 
         for service in services {
             responses.push(format!(
-                "HTTP/1.1 200 OK\r\n\
-                 CACHE-CONTROL: max-age=1800\r\n\
-                 EXT:\r\n\
-                 LOCATION: http://192.168.1.1:49152/description.xml\r\n\
-                 SERVER: Linux/3.14 UPnP/1.0 IpBridge/1.26.0\r\n\
-                 ST: urn:schemas-upnp-org:service:{}\r\n\
-                 USN: uuid:12345678-1234-1234-1234-123456789abc::urn:schemas-upnp-org:service:{}\r\n\r\n",
+                "HTTP/1.1 200 OK
+\
+                 CACHE-CONTROL: max-age=1800
+\
+                 EXT:
+\
+                 LOCATION: http://192.168.1.1:49152/description.xml
+\
+                 SERVER: Linux/3.14 UPnP/1.0 IpBridge/1.26.0
+\
+                 ST: urn:schemas-upnp-org:service:{}
+\
+                 USN: uuid:12345678-1234-1234-1234-123456789abc::urn:schemas-upnp-org:service:{}
+
+",
                 service, service
             ));
         }

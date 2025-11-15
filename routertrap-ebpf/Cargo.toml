@@ -3,6 +3,10 @@ name = "routertrap-ebpf"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "eBPF programs for RouterTrap honeypot"
 
 [dependencies]
 aya-ebpf = "0.1"

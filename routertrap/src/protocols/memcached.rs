@@ -1,3 +1,7 @@
+// Copyright (c) 2025 Internet Mastering & Company, Inc.
+// Copyright (c) 2025 Sina Rabbani <sina@redteam.net>
+// Licensed under MIT OR Apache-2.0
+
 use anyhow::Result;
 use log::{info, warn, debug};
 use std::net::SocketAddr;
@@ -76,26 +80,46 @@ impl MemcachedService {
 
         // Stats data (make it large)
         let stats = vec![
-            "STAT pid 12345\r\n",
-            "STAT uptime 3600000\r\n",
-            "STAT time 1699999999\r\n",
-            "STAT version 1.4.15\r\n",
-            "STAT pointer_size 64\r\n",
-            "STAT curr_items 1000000\r\n",
-            "STAT total_items 5000000\r\n",
-            "STAT bytes 104857600\r\n",
-            "STAT curr_connections 100\r\n",
-            "STAT total_connections 50000\r\n",
-            "STAT connection_structures 150\r\n",
-            "STAT cmd_get 10000000\r\n",
-            "STAT cmd_set 5000000\r\n",
-            "STAT get_hits 9000000\r\n",
-            "STAT get_misses 1000000\r\n",
-            "STAT evictions 50000\r\n",
-            "STAT bytes_read 1073741824\r\n",
-            "STAT bytes_written 2147483648\r\n",
-            "STAT limit_maxbytes 1073741824\r\n",
-            "STAT threads 4\r\n",
+            "STAT pid 12345
+",
+            "STAT uptime 3600000
+",
+            "STAT time 1699999999
+",
+            "STAT version 1.4.15
+",
+            "STAT pointer_size 64
+",
+            "STAT curr_items 1000000
+",
+            "STAT total_items 5000000
+",
+            "STAT bytes 104857600
+",
+            "STAT curr_connections 100
+",
+            "STAT total_connections 50000
+",
+            "STAT connection_structures 150
+",
+            "STAT cmd_get 10000000
+",
+            "STAT cmd_set 5000000
+",
+            "STAT get_hits 9000000
+",
+            "STAT get_misses 1000000
+",
+            "STAT evictions 50000
+",
+            "STAT bytes_read 1073741824
+",
+            "STAT bytes_written 2147483648
+",
+            "STAT limit_maxbytes 1073741824
+",
+            "STAT threads 4
+",
         ];
 
         // Repeat stats multiple times to create amplification
@@ -105,7 +129,8 @@ impl MemcachedService {
             }
         }
 
-        response.extend_from_slice(b"END\r\n");
+        response.extend_from_slice(b"END
+");
 
         response
     }
@@ -119,7 +144,8 @@ impl MemcachedService {
         response.extend_from_slice(&1u16.to_be_bytes());
         response.extend_from_slice(&[0, 0]);
 
-        response.extend_from_slice(b"STORED\r\n");
+        response.extend_from_slice(b"STORED
+");
 
         response
     }

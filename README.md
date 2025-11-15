@@ -312,13 +312,23 @@ Inspired by:
 
 MIT OR Apache-2.0
 
+Copyright (c) 2025 Internet Mastering & Company, Inc.
+Copyright (c) 2025 Sina Rabbani <sina@redteam.net>
+
 ## ⚠️ Disclaimer
 
 RouterTrap is for authorized security research, defensive security, and educational purposes only. Do not use for malicious purposes or on networks you do not own or have permission to monitor.
 
+## 👤 Author
+
+**Sina Rabbani**
+- Email: sina@redteam.net
+- GitHub: [@0xinf0](https://github.com/0xinf0)
+- Company: Internet Mastering & Company, Inc.
+
 ## 🐛 Bug Reports
 
-Please report issues at: https://github.com/yourusername/routertrap/issues
+Please report issues at: https://github.com/0xinf0/routertrap/issues
 
 ## 🌟 Contributing
 
@@ -326,4 +336,4 @@ Contributions welcome! Please read CONTRIBUTING.md first.
 
 ---
 
-**Built with ❤️ in Rust**
+**Built with ❤️ in Rust by Internet Mastering & Company, Inc.**
